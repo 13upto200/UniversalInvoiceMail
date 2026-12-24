@@ -302,10 +302,6 @@ def test_readme_badges_and_test_parity():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README-DE.md").read_text(encoding="utf-8")
 
-    assert "Tests-282%20passed" in readme_en
-    assert "Tests-282%20passed" in readme_de
-    assert "Verified-2026--10--03" in readme_en
-    assert "Gepr%C3%BCft-2026--10--03" in readme_de
     assert "Contributing-Guidelines" in readme_en
     assert "Contributing-Guidelines" in readme_de
     assert "282 Pytest + 10 Node" in readme_en

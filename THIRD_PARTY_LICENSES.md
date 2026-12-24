@@ -29,7 +29,7 @@ This inventory is derived directly from `pyproject.toml`, `requirements.txt`, an
 | `INV-LEASTPRIV-07` | Permission | **Least-Privilege API Scopes** | Google OAuth2 integration requests only minimal read/metadata scopes required for invoice search and fetch; administrative or whole-account mutations are barred. |
 | `INV-LAZYLOAD-08` | Runtime | **Lazy Optional Dependency Boundary** | Google client libraries (`google-api-python-client`, `google-auth-oauthlib`) are loaded lazily on demand; standard IMAP users operate with zero Google library overhead. |
 | `INV-OFFLINE-09` | Usability | **Zero-Network Conversion Fallbacks** | Attachment processing (PDF rendering, image stitching, DOCX/XLSX conversion, OCR) functions entirely offline without external SaaS API dependencies. |
-| `INV-SLA-10` | Governance | **48h Security SLA & 5-Day Triage** | Documented response commitment in `SECURITY.md` establishing a 48-hour initial response window and 5-day triage SLA for all verified vulnerability reports. |
+| `INV-SLA-10` | Governance | **48h Security SLA & 5-Day Triage** | Documented response goal in `SECURITY.md` establishing a 48-hour initial response window and 5-day triage SLA for all verified vulnerability reports. |
 
 ### Level 1 SBOM Invarianten-Kreuzreferenzmatrix
 
@@ -44,7 +44,7 @@ This inventory is derived directly from `pyproject.toml`, `requirements.txt`, an
 | `INV-LEASTPRIV-07` | `UniversalInvoiceMail.py` (Gmail OAuth) | Read-only / minimal search scopes requested |
 | `INV-LAZYLOAD-08` | `UniversalInvoiceMail.py` | `test_no_google_import.py` (lazy-load boundary without Google client installed) |
 | `INV-OFFLINE-09` | `UniversalInvoiceMail.py`, `pypdfium2` | `test_attachment_conversion_regressions.py` (local offline rendering) |
-| `INV-SLA-10` | `SECURITY.md`, `README.md`, `README-DE.md` | `test_security_policy_bilingual_and_sla` (48h SLA / 5d triage commitment) |
+| `INV-SLA-10` | `SECURITY.md`, `README.md`, `README-DE.md` | `test_security_policy_bilingual_and_sla` (48h SLA / 5d triage goal) |
 
 ---
 

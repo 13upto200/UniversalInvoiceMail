@@ -3,7 +3,7 @@
 **App:** UniversalInvoiceMail  
 **Version:** 2.3.0  
 **Autor:** Lukas Geiger  
-**Kontakt / E-Mail:** lukasgeiger@googlemail.com  
+**Kontakt / E-Mail:** kontakt@lukas-geiger-ai.de  
 **Projekt-Repository:** https://github.com/doc-bricks/UniversalInvoiceMail  
 
 ---
@@ -13,7 +13,7 @@
 ### Kontakt & Fehlermeldungen
 
 - **GitHub Issue Tracker:** [github.com/doc-bricks/UniversalInvoiceMail/issues](https://github.com/doc-bricks/UniversalInvoiceMail/issues)
-- **E-Mail Support:** lukasgeiger@googlemail.com
+- **E-Mail Support:** kontakt@lukas-geiger-ai.de
 
 Bitte fügen Sie bei Fehlermeldungen nach Möglichkeit folgende Angaben bei:
 1. Betriebssystemversion (z. B. Windows 11 23H2 / 24H2)
@@ -51,7 +51,7 @@ Der Bundle-Export (`universalinvoicemail-invoicebundle-v1.json`) erzeugt eine re
 ### Contact & Bug Reports
 
 - **GitHub Issue Tracker:** [github.com/doc-bricks/UniversalInvoiceMail/issues](https://github.com/doc-bricks/UniversalInvoiceMail/issues)
-- **Email Support:** lukasgeiger@googlemail.com
+- **Email Support:** kontakt@lukas-geiger-ai.de
 
 When submitting issue reports, please provide:
 1. Operating system version (e.g. Windows 11 23H2 / 24H2)
