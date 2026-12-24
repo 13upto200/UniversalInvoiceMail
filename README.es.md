@@ -4,18 +4,13 @@
 
 [![Organización doc-bricks](https://img.shields.io/badge/Organizaci%C3%B3n-doc--bricks-blue.svg)](https://github.com/doc-bricks)
 [![Ecosistema open-bricks](https://img.shields.io/badge/Ecosistema-open--bricks-4A154B.svg)](https://github.com/open-bricks)
-[![Pytest](https://img.shields.io/badge/Pruebas-282%20pasadas%20%7C%20100%25%20verdes-brightgreen.svg)](https://github.com/doc-bricks/UniversalInvoiceMail)
-[![Web Companion](https://img.shields.io/badge/Web%20Companion-13%20pasadas-brightgreen.svg)](web_companion/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Privacidad: Local-First](https://img.shields.io/badge/Privacidad-100%25%20Local--First-brightgreen.svg)](#15-política-de-privacidad-y-protección-de-datos)
 [![Seguridad: RunAsInvoker](https://img.shields.io/badge/Seguridad-RunAsInvoker%20%7C%20Non--Elevation-blue.svg)](SECURITY.md)
-[![SLA de Seguridad](https://img.shields.io/badge/SLA%20Seguridad-48h%20respuesta%20%7C%205d%20triage-blue.svg)](SECURITY.md)
 [![Directrices de contribución](https://img.shields.io/badge/Contribuci%C3%B3n-Directrices-blue.svg)](CONTRIBUTING.md)
 [![Estilo de código: Ruff](https://img.shields.io/badge/Estilo-Ruff-000000.svg)](https://astral.sh/ruff)
 [![SBOM de Nivel 1](https://img.shields.io/badge/SBOM-Nivel%201-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Aviso: Lukas Geiger](https://img.shields.io/badge/Aviso-Lukas%20Geiger-blue.svg)](NOTICE)
 [![Descubrimiento LLMs.txt](https://img.shields.io/badge/LLMs.txt-Descubrimiento-blue.svg)](llms.txt)
-[![Verificado](https://img.shields.io/badge/Verificado-2026--10--03-informational.svg)](MARKETING-LOG.txt)
 
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-yellow.svg)](LICENSE)
 
@@ -34,7 +29,7 @@ Herramienta de escritorio Windows local-first para recopilar facturas y recibos 
 - [2. Capacidades clave y arquitectura](#2-capacidades-clave-y-arquitectura)
 - [3. Arquitectura visual y diagrama de flujo](#3-arquitectura-visual-y-diagrama-de-flujo)
 - [4. Perfiles de usuario y detectabilidad](#4-perfiles-de-usuario-y-detectabilidad)
-- [5. Matriz comparativa frente a alternativas](#5-matriz-comparativa-frente-a-alternativas)
+- [5. Características de un vistazo](#5-características-de-un-vistazo)
 - [6. Gobernanza e invariantes de ejecución](#6-gobernanza-e-invariantes-de-ejecución)
 - [7. Fuentes de correo y procesamiento de adjuntos](#7-fuentes-de-correo-y-procesamiento-de-adjuntos)
 - [8. Exportación contable e integración con DATEV](#8-exportación-contable-e-integración-con-datev)
@@ -124,16 +119,17 @@ flowchart TD
 
 ---
 
-## 5. Matriz comparativa frente a alternativas
+<a id="5-matriz-comparativa-frente-a-alternativas"></a>
+## 5. Características de un vistazo
 
-| Característica | UniversalInvoiceMail | Soluciones SaaS en la nube | Scripts ad-hoc |
-|---|---|---|---|
-| **Almacenamiento de datos** | 100% Local (%USERPROFILE%) | Servidores de terceros | Local no estructurado |
-| **Protección de credenciales** | Windows Credential Manager | Servidor en la nube | Texto plano / Variables |
-| **Conversión PDF integrada** | Sí (Local, multi-formato) | Variable | Rara vez disponible |
-| **Exportación DATEV (SKR03/04)**| Sí (cp1252 validado) | A menudo de pago | Requiere codificación |
-| **Revisión móvil sin nube** | Sí (PWA Offline Companion) | Requiere cuenta en la nube | No |
-| **Coste recurrente** | 0 € (Código abierto MIT) | Cuota mensual | 0 € |
+| Característica | UniversalInvoiceMail |
+|---|---|
+| **Almacenamiento de datos** | 100% Local (%USERPROFILE%) |
+| **Protección de credenciales** | Windows Credential Manager |
+| **Conversión PDF integrada** | Sí (Local, multi-formato) |
+| **Exportación DATEV (SKR03/04)**| Sí (cp1252 validado) |
+| **Revisión móvil sin nube** | Sí (PWA Offline Companion) |
+| **Coste recurrente** | 0 € (Código abierto MIT) |
 
 ---
 
@@ -150,7 +146,7 @@ UniversalInvoiceMail se rige por diez invariantes normativas innegociables:
 7. **INV-INVOKER-07 (Non-Elevation):** La aplicación se ejecuta con privilegios estándar de usuario (RunAsInvoker).
 8. **INV-TIER2-08 (Internacionalización completa):** La interfaz y documentación cumplen la directiva Tier-2 P-006 (DE, EN, ES, ZH, JA, RU).
 9. **INV-CLI-09 (Composabilidad headless):** La interfaz de línea de comandos funciona sin dependencias de entorno gráfico.
-10. **INV-SLA-10 (SLA de seguridad y paridad):** Compromiso de respuesta en 48 horas y 5 días de triaje para informes de vulnerabilidades.
+10. **INV-SLA-10 (SLA de seguridad y paridad):** Objetivo de respuesta en 48 horas y 5 días de triaje para informes de vulnerabilidades.
 
 ---
 
@@ -267,7 +263,7 @@ El proyecto está disponible bajo la **Licencia MIT**. Todos los paquetes de ter
 
 ## 16. Política de seguridad, contactos y SLA de 48h
 
-- Compromiso formal de seguridad con tiempo máximo de respuesta inicial de 48 horas ante avisos de seguridad.
+- Objetivo de seguridad con tiempo previsto de respuesta inicial de 48 horas ante avisos de seguridad.
 - Para informar sobre problemas de seguridad, consulte las instrucciones detalladas en [SECURITY.md](SECURITY.md).
 
 ---

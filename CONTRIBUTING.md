@@ -50,7 +50,7 @@ Beiträge müssen alle 10 Kern-Invarianten des Projekts einhalten:
 - `INV-LEASTPRIV-07` (Least-Privilege API Scopes): Google OAuth2 fordert nur minimale Lese-/Metadatenberechtigungen für die Rechnungssuche an; weitreichende Kontoberechtigungen sind ausgeschlossen.
 - `INV-LAZYLOAD-08` (Lazy Optional Dependency Boundary): Google-Client-Bibliotheken werden ausschließlich bei Bedarf geladen; reine IMAP-Nutzer benötigen keine Google-Pakete.
 - `INV-OFFLINE-09` (Zero-Network Conversion Fallbacks): Anhangverarbeitung (PDF-Rendering, Bildzusammenführung, DOCX/XLSX-Konvertierung, OCR) funktioniert vollständig offline ohne Cloud-APIs.
-- `INV-SLA-10` (48h Security SLA & 5-Day Triage): Verbindliche Sicherheitsreaktionszeit von 48 Stunden und 5 Werktagen Triage gemäß `SECURITY.md`.
+- `INV-SLA-10` (48h Security SLA & 5-Day Triage): Angestrebte Sicherheitsreaktionszeit von 48 Stunden und 5 Werktagen Triage gemäß `SECURITY.md`.
 
 ### Unprivilegierter Modus (`RunAsInvoker`)
 
@@ -118,7 +118,7 @@ All contributions must respect the 10 core system invariants:
 - `INV-LEASTPRIV-07` (Least-Privilege API Scopes): Google OAuth2 requests only minimal read/search scopes; whole-account mutation is barred.
 - `INV-LAZYLOAD-08` (Lazy Optional Dependency Boundary): Google client libraries are loaded lazily; standard IMAP users have zero Google dependency overhead.
 - `INV-OFFLINE-09` (Zero-Network Conversion Fallbacks): Document conversion (PDF rendering, image stitching, DOCX/XLSX, OCR) operates fully offline without cloud APIs.
-- `INV-SLA-10` (48h Security SLA & 5-Day Triage): Binding 48-hour response and 5-day triage SLA per `SECURITY.md`.
+- `INV-SLA-10` (48h Security SLA & 5-Day Triage): Targeted 48-hour response and 5-day triage SLA per `SECURITY.md`.
 
 ### Unprivileged Mode (`RunAsInvoker`)
 

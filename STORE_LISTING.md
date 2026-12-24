@@ -18,11 +18,11 @@ Die Anwendung scannt konfigurierte IMAP-Postfächer oder Gmail-Konten nach Rechn
 - **DATEV Buchungsstapel-Export:** Erzeugen Sie standardkonforme DATEV-Buchungsstapel (CSV im cp1252-Format) für SKR03 oder SKR04 zur direkten Weitergabe an Ihren Steuerberater.
 - **Windows Credential Manager Integration:** Passwörter werden im sicheren System-Schlüsselspeicher abgelegt – keine Klartext-Speicherung in Konfigurationsdateien.
 - **PWA Mobile Companion:** Exportieren Sie redigierte Zusammenfassungen (ohne Zugangsdaten oder Mailtexte) zur Prüfung auf Smartphones oder Tablets im Browser.
-- **Revisionssichere Belegablage:** Strukturierte Speicherung aller Originalbelege und PDF-Konvertierungen in einem frei wählbaren lokalen Ordner.
+- **Strukturierte Belegablage:** Geordnete Speicherung aller Originalbelege und PDF-Konvertierungen in einem frei wählbaren lokalen Ordner.
 
 **Warum UniversalInvoiceMail?**
 
-- **100% Datenschutz & Privatsphäre:** Ihre sensiblen Finanz- und Rechnungsdaten verlassen zu keinem Zeitpunkt Ihren Rechner.
+- **Lokale Verarbeitung:** Rechnungen werden auf Ihrem Rechner verarbeitet und gespeichert. Verbindungen bestehen nur zu den Mailservern, die Sie selbst einrichten.
 - **Keine Cloud-Abonnements:** Einmal installieren, dauerhaft lokal nutzen – ohne monatliche Zusatzkosten oder Drittanbieter-Server.
 - **Nahtlose Buchhaltungsübergabe:** Sparen Sie Stunden bei der monatlichen Buchhaltungsvorbereitung durch standardisierte DATEV-Dateien.
 
@@ -37,7 +37,7 @@ Productivity
 |---|---|---|---|
 | 01 | `01_rechnungsuebersicht.png` | Rechnungszentrale & Automatischer Mailabruf | E-Mail-Postfächer, Belege, PDF-Konvertierung & Rechnungsstatus im direkten Überblick |
 | 02 | `02_postfach_konfiguration.png` | Sichere Postfach-Verwaltung & Keyring-Schutz | IMAP, Gmail API & Windows Credential Manager für maximale Sicherheit ohne Klartext-Passwörter |
-| 03 | `03_datev_export.png` | DATEV-Export & Finanzbuchhaltung | GoBD-konforme Buchungsstapel (CSV cp1252) für Steuerberater und Buchhaltungssoftware |
+| 03 | `03_datev_export.png` | DATEV-Export & Finanzbuchhaltung | Buchungsstapel im DATEV-Format (CSV cp1252) für Steuerberater und Buchhaltungssoftware |
 | 04 | `04_bundle_companion.png` | PWA Mobile Companion & Bundle-Austausch | Datensparsamer, offline-fähiger Austausch mit Mobilgeräten ohne Cloud-Server |
 
 ---
@@ -148,7 +148,7 @@ UniversalInvoiceMail 是一款面向自由职业者、企业和专业机构的�
 
 **为什么选择 UniversalInvoiceMail？**
 
-- **100% 本地隐私保护：** 敏感财务数据与凭单绝不离开您的计算机。
+- **本地处理：** 发票在您的计算机上处理和存储，仅连接您自行配置的邮件服务器。
 - **无云端绑定与月费：** 一次部署，完全本地永久运行，无额外订阅费用或第三方服务器依赖。
 - **高效财务对接：** 通过标准财务文件大幅缩短每月的凭单整理与交接时间。
 
@@ -232,7 +232,7 @@ UniversalInvoiceMail — это локальное настольное прил
 
 **Преимущества UniversalInvoiceMail:**
 
-- **100% конфиденциальность:** Финансовая информация и первичные документы никогда не покидают ваш компьютер.
+- **Локальная обработка:** счета обрабатываются и хранятся на вашем компьютере; соединения устанавливаются только с настроенными вами почтовыми серверами.
 - **Без подписок и облачных сервисов:** Разовая установка, постоянное локальное использование без ежемесячных платежей.
 - **Удобная передача данных в бухгалтерию:** Экономия времени при ежемесячной подготовке отчетов благодаря стандартизированным форматам.
 

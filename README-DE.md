@@ -4,18 +4,13 @@
 
 [![doc-bricks Organisation](https://img.shields.io/badge/Organisation-doc--bricks-blue.svg)](https://github.com/doc-bricks)
 [![open-bricks Ökosystem](https://img.shields.io/badge/%C3%96kosystem-open--bricks-4A154B.svg)](https://github.com/open-bricks)
-[![Pytest](https://img.shields.io/badge/Tests-282%20passed%20%7C%20100%25%20green-brightgreen.svg)](https://github.com/doc-bricks/UniversalInvoiceMail)
-[![Web Companion](https://img.shields.io/badge/Web%20Companion-10%20passed-brightgreen.svg)](web_companion/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Datenschutz: Local-First](https://img.shields.io/badge/Datenschutz-100%25%20Local--First-brightgreen.svg)](#15-datenschutz--datensicherheit)
 [![Sicherheit: RunAsInvoker](https://img.shields.io/badge/Sicherheit-RunAsInvoker%20%7C%20Non--Elevation-blue.svg)](SECURITY.md)
-[![Sicherheits-SLA](https://img.shields.io/badge/Sicherheits--SLA-48h%20Reaktionszeit%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
 [![Contributing Guidelines](https://img.shields.io/badge/Contributing-Guidelines-blue.svg)](CONTRIBUTING.md)
 [![Code-Stil: Ruff](https://img.shields.io/badge/Code--Stil-Ruff-000000.svg)](https://astral.sh/ruff)
 [![Level 1 SBOM](https://img.shields.io/badge/SBOM-Level%201-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Notice: Lukas Geiger](https://img.shields.io/badge/Notice-Lukas%20Geiger-blue.svg)](NOTICE)
 [![LLMs.txt Discovery](https://img.shields.io/badge/LLMs.txt-Discovery-blue.svg)](llms.txt)
-[![Geprüft](https://img.shields.io/badge/Gepr%C3%BCft-2026--10--03-informational.svg)](MARKETING-LOG.txt)
 
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-yellow.svg)](LICENSE)
 
@@ -34,7 +29,7 @@ Local-first Windows-Desktop-Tool zum Abrufen, Konvertieren und Archivieren von R
 - [2. Kernfähigkeiten & Architektur](#2-kernfaehigkeiten--architektur)
 - [3. Visuelle Systemarchitektur & Ablaufdiagramm](#3-visuelle-systemarchitektur--ablaufdiagramm)
 - [4. Zielgruppen & Auffindbarkeit](#4-zielgruppen--auffindbarkeit)
-- [5. Vergleichsmatrix gegenüber Alternativen](#5-vergleichsmatrix-gegenueber-alternativen)
+- [5. Eigenschaften im Überblick](#5-vergleichsmatrix-gegenueber-alternativen)
 - [6. Governance & Laufzeit-Invarianten](#6-governance--laufzeit-invarianten)
 - [7. Mail-Quellen & Anhangs-Verarbeitung](#7-mail-quellen--anhangs-verarbeitung)
 - [8. Buchhaltungs-Export & DATEV-Integration](#8-buchhaltungs-export--datev-integration)
@@ -58,8 +53,8 @@ Selbstständige, Freiberufler und Buchhaltungsverantwortliche stehen jeden Monat
 
 Kommerzielle Cloud-Dienste verlangen dafür permanente Zugriffsrechte auf private Mailkonten, speichern sensible Finanzdaten auf externen Cloud-Servern und binden Anwender an teure Monatsabonnements.
 
-**UniversalInvoiceMail** löst dieses Problem kompromisslos **100% Local-First**:
-- **Keine Cloud-Abhängigkeit**: Läuft vollständig lokal auf Ihrem Windows-PC. E-Mails, Zugangsdaten, PDF-Anhänge und CSV-Dateien verbleiben ausschließlich in Ihrem lokalen Benutzerprofil.
+**UniversalInvoiceMail** löst dieses Problem **lokal auf dem eigenen Rechner**:
+- **Keine Cloud-Abhängigkeit**: Läuft vollständig lokal auf Ihrem Windows-PC. E-Mails, Zugangsdaten, PDF-Anhänge und CSV-Dateien liegen in Ihrem lokalen Benutzerprofil. Netzverbindungen bestehen nur zu den Mailservern, die Sie selbst einrichten.
 - **Direkter Postfach-Abruf**: Verbindet sich via Standard-IMAP oder über die offizielle Google Gmail API mit minimalen Rechten.
 - **Automatische Standardisierung**: Konvertiert Rechnungsanhänge (Bilder, DOCX, XLSX, Office-Formate) direkt in einheitliche, archivfähige PDFs mit optionaler OCR.
 - **Standardisierter Buchhaltungs-Export**: Prüft Kontierungsdaten vorab und erzeugt standardkonforme DATEV-`cp1252`-EXTF-CSV-Buchungsstapel für den direkten Import in DATEV Unternehmen online oder Steuerberater-Software.
@@ -75,7 +70,7 @@ Kommerzielle Cloud-Dienste verlangen dafür permanente Zugriffsrechte auf privat
 |---|---|---|
 | **Multi-Provider Postfach-Zugriff** | IMAP4_SSL (Port 993) & Google Gmail API (OAuth2) | Kompatibel mit Gmail, Outlook, GMX, Web.de, T-Online und eigenen Mailservern. |
 | **Profil- & Query-Filterung** | Eigene Suchprofile, Datumsfilter, Absendermuster und Gmail-Raw-Queries (`X-GM-RAW`) | Gezieltes Auffinden von Rechnungen bestimmter Shops, Dienstleister oder Zeiträume. |
-| **Universelle PDF-Pipeline** | Integrierte Konverter für PNG, JPG, BMP, TIFF, WebP, DOCX und XLSX | Einheitliche, revisionssichere PDF-Belege für alle Rechnungsanhänge. |
+| **Universelle PDF-Pipeline** | Integrierte Konverter für PNG, JPG, BMP, TIFF, WebP, DOCX und XLSX | Einheitliche PDF-Belege für alle Rechnungsanhänge. Ersetzt keine revisionssichere Archivierung. |
 | **Optionales OCR-Indexing** | Lokales Tesseract OCR + `pypdfium2`-Integration | Erzeugt durchsuchbare Textebenen für reine Bild-PDFs und Scans komplett offline. |
 | **DATEV-Buchungsstapel-Export** | Vorab validierter `datev_exporter.py` für normierte `cp1252`-EXTF-CSVs | Reibungslose Übergabe an den Steuerberater mit SKR03/SKR04-Kontenmapping. |
 | **Redigiertes Prüfbündel** | Schlanker Austauschstandard `universalinvoicemail-invoicebundle-v1.json` | Belegprüfung und Betragsfreigabe in einer leichtgewichtigen, offlinefähigen Browser-PWA. |
@@ -139,36 +134,23 @@ UniversalInvoiceMail richtet sich an vier zentrale Anwendergruppen:
 | **[PERSONA-03]** | **Datenschutzbeauftragte & DSGVO-Verantwortliche** | Cloud-Rechnungssammler verlangen Vollzugriff auf Mailboxen und speichern vertrauliche Finanzunterlagen auf Fremdservern. | 100% Local-First-Betrieb (`INV-LOCAL-01`). Zugangsdaten verbleiben verschlüsselt im Windows Credential Manager (DPAPI), Dokumente auf der SSD. |
 | **[PERSONA-04]** | **Desktop- & Python-Entwickler** | Fragile GUI-Wrapper mit enger Kopplung, blockierenden Dialogen und unzureichenden Testsuiten. | Saubere PySide6-Architektur, entkoppelte headless CSV-Exportroutinen, 282+ automatisierte Tests und transparente MIT-Lizenzierung. |
 
-### Relevante Suchanfragen
-
-- `lokales Rechnungsarchiv aus E-Mails`
-- `Gmail Rechnungen herunterladen`
-- `IMAP Belege extrahieren`
-- `DATEV CSV Export aus E-Mails`
-- `PySide6 Rechnungsmanager`
-- `OCR Rechnungsanhänge archivieren`
-- `privacy-first Buchhaltungsworkflow`
-- `DATEV Buchungsstapel aus E-Mail`
-- `Rechnungen aus Gmail archivieren`
-- `DSGVO konforme Rechnungsablage Windows`
-
 ---
 
 <a id="sec-05"></a><a id="5-comparative-matrix-vs-alternatives"></a><a id="comparative-matrix-vs-alternatives"></a><a id="5-vergleichsmatrix-gegenueber-alternativen"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## 5. Vergleichsmatrix gegenüber Alternativen
+## 5. Eigenschaften im Überblick
 
-| Invarianten-Dimension | UniversalInvoiceMail | Cloud-SaaS-Aggregatoren | Manuelle Ordnerablage | Thunderbird Add-ins | Generische CLI-Skripte |
-|---|---|---|---|---|---|
-| **1. Local-First Datenschutz** | **JA (100% lokal auf SSD)** | NEIN (Fremdserver/Cloud) | JA | JA | JA |
-| **2. DATEV EXTF Export** | **JA (Vorab validiert)** | Teilweise / Aufpreis | NEIN (Manuelle CSV) | NEIN | NEIN |
-| **3. Anhang zu PDF** | **JA (Bilder/Docx/Xls)** | Teilweise | NEIN (Manuell) | Teilweise | NEIN |
-| **4. Multi-Account IMAP** | **JA (SSL / Profile)** | JA (Gehostet) | NEIN (Mailprogramm) | JA | Fest verdrahtet |
-| **5. Gmail API & Queries** | **JA (OAuth2 / Raw)** | JA | NEIN | Add-on nötig | Rohes Skript |
-| **6. Geheimnisschutz** | **Windows DPAPI Keyring**| Cloud-Drittanbieter | Entfällt | Profilpasswort | Klartext-Konfig |
-| **7. Offline-Fähigkeit** | **100% Offline-Archiv** | NEIN (Nur Online) | JA | JA | JA |
-| **8. PWA Companion** | **JA (Lokal redigiert)** | Cloud Mobile App | NEIN | NEIN | NEIN |
-| **9. Open Source / MIT** | **JA (Freie MIT-Lizenz)**| NEIN (Proprietär) | Entfällt | Variiert | Variiert |
-| **10. Automatisierte Tests** | **282 Pytest + 10 Node**| Unbekannt / SaaS | 0 | Minimal | 0 – 5 |
+| Invarianten-Dimension | UniversalInvoiceMail |
+|---|---|
+| **1. Local-First Datenschutz** | **JA (100% lokal auf SSD)** |
+| **2. DATEV EXTF Export** | **JA (Vorab validiert)** |
+| **3. Anhang zu PDF** | **JA (Bilder/Docx/Xls)** |
+| **4. Multi-Account IMAP** | **JA (SSL / Profile)** |
+| **5. Gmail API & Queries** | **JA (OAuth2 / Raw)** |
+| **6. Geheimnisschutz** | **Windows DPAPI Keyring**|
+| **7. Offline-Fähigkeit** | **100% Offline-Archiv** |
+| **8. PWA Companion** | **JA (Lokal redigiert)** |
+| **9. Open Source / MIT** | **JA (Freie MIT-Lizenz)**|
+| **10. Automatisierte Tests** | **282 Pytest + 10 Node**|
 
 
 ---
@@ -189,7 +171,7 @@ Alle Programmmodule genügen 10 verbindlichen Architektur-Invarianten:
 | `INV-LEASTPRIV-07` | **Minimale API-Berechtigungen** | Die Google-OAuth2-Anbindung fordert ausschließlich minimale Lese-/Suchrechte an; weitreichende administrative Kontorechte sind ausgeschlossen. |
 | `INV-LAZYLOAD-08` | **Bedarfsweises Laden optionaler Module** | Google-Bibliotheken (`google-api-python-client` etc.) werden ausschließlich bei Bedarf geladen; IMAP-Nutzer bleiben frei von Google-Paketlast. |
 | `INV-OFFLINE-09` | **Offline-Konvertierungs-Fallbacks** | Die gesamte Belegverarbeitung (PDF-Erzeugung, Bildzusammensetzung, DOCX/XLSX, OCR) arbeitet vollkommen offline ohne externe Webservices. |
-| `INV-SLA-10` | **48h Sicherheits-SLA & 5-Tage-Triage** | Verbindliche Reaktionszeiten in `SECURITY.md` mit 48-Stunden-Erstbestätigung und 5-Werktage-Triage für verifizierte Sicherheitsmeldungen. |
+| `INV-SLA-10` | **48h Sicherheits-SLA & 5-Tage-Triage** | Angestrebte Reaktionszeiten in `SECURITY.md` mit 48-Stunden-Erstbestätigung und 5-Werktage-Triage für verifizierte Sicherheitsmeldungen. |
 
 ---
 
@@ -368,11 +350,9 @@ UniversalInvoiceMail unterliegt den verbindlichen Sicherheitsleitlinien von open
 
 - **Zweisprachige Sicherheitsrichtlinie**: Dokumentiert in [SECURITY.md](SECURITY.md).
 - **Direkte Sicherheitskontakte**:
-  - `security@doc-bricks.org`
-  - `security@open-bricks.org`
-  - `support@lukasgeiger.com`
+  - `kontakt@lukas-geiger-ai.de`
 - **Reaktions-SLAs**:
-  - Verbindliche Eingangsbestätigung binnen **48 Stunden**.
+  - Angestrebte Eingangsbestätigung binnen **48 Stunden**.
   - Risikobewertung und Triage binnen **5 Werktagen**.
   - Priorisierte Bereitstellung von Sicherheits-Patches.
 

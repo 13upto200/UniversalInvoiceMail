@@ -2,7 +2,7 @@
 
 **Stand:** 2026-09-13  
 **Anbieter / Kontakt:** Lukas Geiger (https://github.com/doc-bricks/UniversalInvoiceMail)  
-**E-Mail:** lukasgeiger@googlemail.com
+**E-Mail:** kontakt@lukas-geiger-ai.de
 
 ---
 

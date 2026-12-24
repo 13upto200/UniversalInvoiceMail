@@ -4,18 +4,13 @@
 
 [![doc-bricks Organization](https://img.shields.io/badge/Organization-doc--bricks-blue.svg)](https://github.com/doc-bricks)
 [![open-bricks Ecosystem](https://img.shields.io/badge/Ecosystem-open--bricks-4A154B.svg)](https://github.com/open-bricks)
-[![Pytest](https://img.shields.io/badge/Tests-282%20passed%20%7C%20100%25%20green-brightgreen.svg)](https://github.com/doc-bricks/UniversalInvoiceMail)
-[![Web Companion](https://img.shields.io/badge/Web%20Companion-10%20passed-brightgreen.svg)](web_companion/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Privacy: Local-First](https://img.shields.io/badge/Privacy-100%25%20Local--First-brightgreen.svg)](#15-privacy--data-protection-policy)
 [![Security: RunAsInvoker](https://img.shields.io/badge/Security-RunAsInvoker%20%7C%20Non--Elevation-blue.svg)](SECURITY.md)
-[![Security SLA](https://img.shields.io/badge/Security%20SLA-48h%20response%20%7C%205d%20triage-blue.svg)](SECURITY.md)
 [![Contributing Guidelines](https://img.shields.io/badge/Contributing-Guidelines-blue.svg)](CONTRIBUTING.md)
 [![Code Style: Ruff](https://img.shields.io/badge/Code%20Style-Ruff-000000.svg)](https://astral.sh/ruff)
 [![Level 1 SBOM](https://img.shields.io/badge/SBOM-Level%201-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Notice: Lukas Geiger](https://img.shields.io/badge/Notice-Lukas%20Geiger-blue.svg)](NOTICE)
 [![LLMs.txt Discovery](https://img.shields.io/badge/LLMs.txt-Discovery-blue.svg)](llms.txt)
-[![Verified](https://img.shields.io/badge/Verified-2026--10--03-informational.svg)](MARKETING-LOG.txt)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -34,7 +29,7 @@ Local-first Windows desktop tool for collecting invoices and receipts from email
 - [2. Key Capabilities & Architecture](#2-key-capabilities--architecture)
 - [3. Visual Architecture & Flowchart](#3-visual-architecture--flowchart)
 - [4. Target Personas & Discoverability](#4-target-personas--discoverability)
-- [5. Comparative Matrix vs. Alternatives](#5-comparative-matrix-vs-alternatives)
+- [5. At a glance](#5-comparative-matrix-vs-alternatives)
 - [6. Governance & Runtime Invariants](#6-governance--runtime-invariants)
 - [7. Email Sources & Attachment Processing](#7-email-sources--attachment-processing)
 - [8. Accounting Export & DATEV Integration](#8-accounting-export--datev-integration)
@@ -58,8 +53,8 @@ Small business owners, freelancers, and tax professionals face the repetitive mo
 
 Commercial cloud aggregators require granting third parties ongoing access to personal mailboxes, store sensitive financial records on external cloud servers, and enforce recurring subscriptions.
 
-**UniversalInvoiceMail** was engineered to solve this problem with an uncompromising **100% Local-First** approach:
-- **Zero Cloud Dependence**: Operates locally on your Windows desktop. All emails, credentials, PDF attachments, and generated CSV files remain strictly under your user profile.
+**UniversalInvoiceMail** was engineered to solve this problem with a **local-first** approach:
+- **Zero Cloud Dependence**: Operates locally on your Windows desktop. All emails, credentials, PDF attachments, and generated CSV files are stored under your user profile. Network connections go only to the mail servers you configure.
 - **Direct Mail Retrieval**: Connects directly to IMAP mailboxes or via the official Google Gmail API with least-privilege scopes.
 - **Automated Standardization**: Automatically converts invoice attachments (images, DOCX, XLSX, legacy Office formats) into archival PDF format with optional OCR.
 - **Standardized Accounting Output**: Pre-validates accounts and exports standardized DATEV `cp1252` EXTF CSV booking batches ready for import into DATEV Unternehmen online or tax advisor software.
@@ -75,7 +70,7 @@ Commercial cloud aggregators require granting third parties ongoing access to pe
 |---|---|---|
 | **Multi-Provider Mail Access** | IMAP4_SSL (port 993) & Google Gmail API (OAuth2) | Compatible with Gmail, Outlook, GMX, Web.de, T-Online, and private mail servers. |
 | **Profile & Query Filtering** | Custom search profiles, date filters, sender patterns, and raw Gmail query strings (`X-GM-RAW`) | Target specific vendors, subscriptions, or receipt windows with surgical precision. |
-| **Universal PDF Pipeline** | Integrated conversions for PNG, JPG, BMP, TIFF, WebP, DOCX, and XLSX | Produces uniform, audit-ready PDF records across all receipts. |
+| **Universal PDF Pipeline** | Integrated conversions for PNG, JPG, BMP, TIFF, WebP, DOCX, and XLSX | Produces uniform PDF records across all receipts. Does not replace an audit-proof archive. |
 | **Optional OCR Indexing** | Local Tesseract OCR + `pypdfium2` integration | Extracts text layers from image-based invoices and scans completely offline. |
 | **DATEV Booking Batch Export** | Pre-save validated `datev_exporter.py` generating standard `cp1252` EXTF CSV | Seamless handoff to tax advisors with SKR03/SKR04 account mapping. |
 | **Redacted Review Bundles** | Minimal `universalinvoicemail-invoicebundle-v1.json` contract | Review and annotate amounts in a lightweight offline browser PWA companion. |
@@ -139,36 +134,23 @@ UniversalInvoiceMail is tailored for four specific personas:
 | **[PERSONA-03]** | **Privacy Officers & GDPR Advocates** | Cloud invoice aggregation tools require full read access to mailboxes and store financial documents on external third-party servers. | 100% Local-First Execution (`INV-LOCAL-01`). Credentials stay encrypted in Windows Credential Vault (DPAPI), documents reside exclusively on the user's SSD. |
 | **[PERSONA-04]** | **Desktop & Python Developers** | Fragile GUI wrappers with tight coupling, untestable dialog popups, and poorly structured test suites. | Clean PySide6 architecture, decoupled headless CSV export routines, 282+ automated tests, and rich documentation under the permissive MIT license. |
 
-### High-Intent Search Queries
-
-- `local invoice email archive`
-- `Gmail invoice downloader`
-- `IMAP receipt extractor`
-- `DATEV CSV export from email`
-- `PySide6 invoice manager`
-- `OCR invoice attachment archive`
-- `privacy-first accounting document workflow`
-- `Windows local-first bookkeeping handoff`
-- `DATEV Buchungsstapel aus E-Mail`
-- `Rechnungen aus Gmail archivieren`
-
 ---
 
 <a id="sec-05"></a><a id="5-comparative-matrix-vs-alternatives"></a><a id="comparative-matrix-vs-alternatives"></a><a id="5-vergleichsmatrix-gegenueber-alternativen"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## 5. Comparative Matrix vs. Alternatives
+## 5. At a glance
 
-| Invariant Dimension | UniversalInvoiceMail | Cloud SaaS Aggregators | Manual Folder Saving | Thunderbird Add-ins | Generic CLI Scripts |
-|---|---|---|---|---|---|
-| **1. Local-First Privacy** | **YES (100% on SSD)** | NO (External SaaS) | YES | YES | YES |
-| **2. DATEV EXTF Export** | **YES (Pre-validated)** | Partial / Add-on | NO (Manual CSV) | NO | NO |
-| **3. Attachment to PDF** | **YES (Images/Docx/Xls)** | Partial | NO (Manual) | Partial | NO |
-| **4. Multi-Account IMAP** | **YES (SSL / Profiles)** | YES (Hosted) | NO (Mail Client) | YES | Hardcoded |
-| **5. Gmail API & Query** | **YES (OAuth2 / Raw)** | YES | NO | Add-on required | Raw script |
-| **6. Credential Safety** | **Windows DPAPI Keyring**| Third-Party Cloud | N/A | Profile password | Plaintext config |
-| **7. Offline Capability** | **100% Offline Archival**| NO (Zero Offline) | YES | YES | YES |
-| **8. PWA Companion** | **YES (Local Redacted)** | Cloud Mobile App | NO | NO | NO |
-| **9. Open Source / MIT** | **YES (Permissive MIT)** | NO (Proprietary) | N/A | Varies | Varies |
-| **10. Automated Tests** | **282 Pytest + 10 Node** | Unknown / SaaS | 0 | Minimal | 0 - 5 |
+| Invariant Dimension | UniversalInvoiceMail |
+|---|---|
+| **1. Local-First Privacy** | **YES (100% on SSD)** |
+| **2. DATEV EXTF Export** | **YES (Pre-validated)** |
+| **3. Attachment to PDF** | **YES (Images/Docx/Xls)** |
+| **4. Multi-Account IMAP** | **YES (SSL / Profiles)** |
+| **5. Gmail API & Query** | **YES (OAuth2 / Raw)** |
+| **6. Credential Safety** | **Windows DPAPI Keyring**|
+| **7. Offline Capability** | **100% Offline Archival**|
+| **8. PWA Companion** | **YES (Local Redacted)** |
+| **9. Open Source / MIT** | **YES (Permissive MIT)** |
+| **10. Automated Tests** | **282 Pytest + 10 Node** |
 
 
 ---
@@ -189,7 +171,7 @@ All operational modules uphold 10 strict architectural invariants:
 | `INV-LEASTPRIV-07` | **Least-Privilege API Scopes** | Google OAuth2 integration requests only minimal read/metadata scopes required for invoice search and fetch; administrative or whole-account mutations are barred. |
 | `INV-LAZYLOAD-08` | **Lazy Optional Dependency Boundary** | Google client libraries (`google-api-python-client`, `google-auth-oauthlib`) are loaded lazily on demand; standard IMAP users operate with zero Google library overhead. |
 | `INV-OFFLINE-09` | **Zero-Network Conversion Fallbacks** | Attachment processing (PDF rendering, image stitching, DOCX/XLSX conversion, OCR) functions entirely offline without external SaaS API dependencies. |
-| `INV-SLA-10` | **48h Security SLA & 5-Day Triage** | Documented response commitment in `SECURITY.md` establishing a 48-hour initial response window and 5-day triage SLA for all verified vulnerability reports. |
+| `INV-SLA-10` | **48h Security SLA & 5-Day Triage** | Documented response goal in `SECURITY.md` establishing a 48-hour initial response window and 5-day triage SLA for all verified vulnerability reports. |
 
 ---
 
@@ -368,9 +350,7 @@ UniversalInvoiceMail enforces a formal vulnerability management commitment under
 
 - **Bilingual Security Policy**: Complete disclosure and handling procedures documented in [SECURITY.md](SECURITY.md).
 - **Direct Security Contacts**:
-  - `security@doc-bricks.org`
-  - `security@open-bricks.org`
-  - `support@lukasgeiger.com`
+  - `kontakt@lukas-geiger-ai.de`
 - **Response SLAs**:
   - Initial acknowledgment within **48 hours**.
   - Risk triage and assessment within **5 business days**.

@@ -153,8 +153,7 @@ def test_security_policy_bilingual_and_sla() -> None:
     assert "## English" in sec_text, "SECURITY.md must contain English section"
 
     # Contact addresses
-    assert "security@doc-bricks.org" in sec_text, "SECURITY.md must list security@doc-bricks.org"
-    assert "support@lukasgeiger.com" in sec_text, "SECURITY.md must list support@lukasgeiger.com"
+    assert "kontakt@lukas-geiger-ai.de" in sec_text, "SECURITY.md must list kontakt@lukas-geiger-ai.de"
 
     # SLA commitment
     assert "48" in sec_text, "SECURITY.md must define 48-hour response SLA"
